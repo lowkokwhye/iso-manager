@@ -389,6 +389,13 @@ model Improvement {
   id String @id @default(cuid())
   reference String @unique
   title String
+  specification String?
+  responsibleTeam String?
+  startDate DateTime?
+  completionDate DateTime?
+  evaluationEffects String?
+  implementationStandardizationDocumentation String?
+  replicateNextProcess String?
   source String?
   description String?
   benefit String?
