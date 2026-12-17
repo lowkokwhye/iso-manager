@@ -168,6 +168,7 @@ model Asset {
   name String
   type String
   details String?
+  assetStatus String?
   brand String?
   model String?
   modelNumber String?
@@ -175,7 +176,7 @@ model Asset {
   owner String?
   custodian String?
   location String?
-  status String @default("IN_USE")
+  status Status @default(ACTIVE)
   lastReviewed DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
