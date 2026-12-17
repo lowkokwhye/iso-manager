@@ -9,3 +9,5 @@
 table th:last-child,table td.actions{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-8px 0 10px -10px rgba(23,32,51,.35)}
 table th:last-child{z-index:3;background:#fafbfc;min-width:105px}
 table td.actions{min-width:105px}
+
+.scopePurpose{max-width:1240px;margin:28px auto -26px;padding:18px 24px;background:#fff;border:1px solid #e1e5ea;border-radius:12px;line-height:1.55}.scopePurpose ol{margin:8px 0 0 22px}
