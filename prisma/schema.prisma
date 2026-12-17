@@ -406,3 +406,18 @@ model Improvement {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model ScopeContext {
+  id String @id @default(cuid())
+  group String
+  sequence Int?
+  context String
+  risks String?
+  riskControlMeasures String?
+  opportunities String?
+  opportunityControlMeasures String?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([group, sequence])
+}
