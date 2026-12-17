@@ -185,18 +185,42 @@ model Ropa {
   id String @id @default(cuid())
   reference String @unique
   activity String
-  purpose String
-  dataSubjects String?
-  personalData String?
-  specialData String?
-  recipients String?
-  transfers String?
-  retention String?
-  lawfulBasis String?
-  securityMeasures String?
+  department String?
   owner String?
+  processingType String?
+  classification String?
+  lawfulBasis String?
+  consent String?
+  highRiskProcessing String?
+  purpose String
+  collection String?
+  dataAmount Int?
+  personalData String?
+  dataSubjects String?
+  storageType String?
+  storage String?
+  retention String?
+  disposal String?
+  securityMeasures String?
+  departments String?
+  transfers String?
+  applications String?
   status Status @default(ACTIVE)
   reviewDate DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Application {
+  id String @id @default(cuid())
+  name String @unique
+  active Boolean @default(true)
+  description String?
+  deployment String?
+  owner String?
+  dueDiligence String?
+  country String?
+  jurisdiction String?
+  dataProcessingAgreement Boolean @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
