@@ -102,6 +102,8 @@ model Finding {
   rootCause String?
   correction String?
   correctiveAction String?
+  verification String?
+  verifiedAt DateTime?
   owner String?
   dueDate DateTime?
   status Status @default(ACTIVE)
