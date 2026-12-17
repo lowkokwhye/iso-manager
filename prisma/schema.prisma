@@ -88,16 +88,32 @@ model Risk {
   asset String?
   threat String?
   vulnerability String?
+  ciaType String?
+  businessProcess String?
   likelihood Int @default(1)
-  impact Int @default(1)
-  inherentScore Int @default(1)
+  customerImpact Int @default(1)
+  operationsImpact Int @default(1)
+  financialImpact Int @default(1)
+  impact Float @default(1)
+  inherentScore Float @default(1)
+  riskGrouping String?
+  isoControls String?
   treatment String?
   residualLikelihood Int?
-  residualImpact Int?
-  residualScore Int?
+  residualCustomerImpact Int?
+  residualOperationsImpact Int?
+  residualFinancialImpact Int?
+  residualImpact Float?
+  residualScore Float?
   level RiskLevel @default(LOW)
   owner String?
   dueDate DateTime?
+  treatmentSelected Boolean @default(false)
+  treatmentAction String?
+  treatmentControls String?
+  treatmentOwner String?
+  treatmentCompletion String?
+  treatmentRemarks String?
   status Status @default(ACTIVE)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
