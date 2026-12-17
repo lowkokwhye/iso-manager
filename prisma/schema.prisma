@@ -19,6 +19,11 @@ enum RiskLevel {
   HIGH
   CRITICAL
 }
+enum AssetStatus {
+  IN_USE
+  DECOMMISSIONED
+  DISPOSED
+}
 enum UserRole {
   SYSTEM_ADMIN
   ISMS_MANAGER
@@ -168,7 +173,6 @@ model Asset {
   name String
   type String
   details String?
-  assetStatus String?
   brand String?
   model String?
   modelNumber String?
@@ -176,7 +180,7 @@ model Asset {
   owner String?
   custodian String?
   location String?
-  status Status @default(ACTIVE)
+  status AssetStatus @default(IN_USE)
   lastReviewed DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
