@@ -9,7 +9,8 @@ services:
     volumes:
       - iso_manager_db:/var/lib/postgresql/data
     networks:
-      - iso_internal
+      iso_internal:
+        ipv4_address: 172.30.10.2
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -31,7 +32,8 @@ services:
     ports:
       - "3080:3000"
     networks:
-      - iso_internal
+      iso_internal:
+        ipv4_address: 172.30.10.3
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
       interval: 30s
@@ -42,6 +44,9 @@ services:
 networks:
   iso_internal:
     driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
 
 volumes:
   iso_manager_db:
