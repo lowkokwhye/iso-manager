@@ -5,9 +5,31 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-enum Status { DRAFT ACTIVE IN_REVIEW APPROVED CLOSED ARCHIVED }
-enum RiskLevel { LOW MEDIUM HIGH CRITICAL }
-enum UserRole { SYSTEM_ADMIN ISMS_MANAGER PRIVACY_MANAGER CONTROL_OWNER DOCUMENT_OWNER APPROVER INTERNAL_AUDITOR EMPLOYEE EXTERNAL_AUDITOR }
+enum Status {
+  DRAFT
+  ACTIVE
+  IN_REVIEW
+  APPROVED
+  CLOSED
+  ARCHIVED
+}
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+enum UserRole {
+  SYSTEM_ADMIN
+  ISMS_MANAGER
+  PRIVACY_MANAGER
+  CONTROL_OWNER
+  DOCUMENT_OWNER
+  APPROVER
+  INTERNAL_AUDITOR
+  EMPLOYEE
+  EXTERNAL_AUDITOR
+}
 model User {
   id String @id @default(cuid())
   entraObjectId String? @unique
