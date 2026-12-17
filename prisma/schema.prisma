@@ -42,18 +42,28 @@ model User {
 }
 model Control {
   id String @id @default(cuid())
-  code String @unique
+  code String
+  sourceSheet String?
+  sourceRow Int?
   title String
   standard String @default("ISO/IEC 27001:2022")
   description String?
   applicable Boolean @default(true)
   justification String?
   implementation String?
+  implementationStatus String?
+  reasonLR Boolean @default(false)
+  reasonCO Boolean @default(false)
+  reasonBRBP Boolean @default(false)
+  reasonRRA Boolean @default(false)
+  remarks String?
   status Status @default(DRAFT)
   owner String?
   reviewDate DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@unique([sourceSheet, sourceRow])
+  @@index([code])
 }
 model Document {
   id String @id @default(cuid())
