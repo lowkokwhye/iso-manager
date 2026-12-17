@@ -62,7 +62,7 @@ model Control {
   reviewDate DateTime?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  @@unique([sourceSheet, sourceRow])
+  @@index([sourceSheet, sourceRow])
   @@index([code])
 }
 model Document {
