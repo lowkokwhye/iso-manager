@@ -153,8 +153,14 @@ model Evidence {
 model Asset {
   id String @id @default(cuid())
   assetId String @unique
+  serialNumber String?
   name String
   type String
+  details String?
+  assetStatus String?
+  brand String?
+  model String?
+  modelNumber String?
   classification String?
   owner String?
   custodian String?
