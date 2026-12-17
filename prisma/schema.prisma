@@ -243,3 +243,151 @@ model AuditEvent {
   @@index([createdAt])
   @@index([entityType, entityId])
 }
+
+
+model DataSubjectRequest {
+  id String @id @default(cuid())
+  reference String @unique
+  requestType String
+  requester String?
+  receivedDate DateTime
+  dueDate DateTime?
+  owner String?
+  details String?
+  response String?
+  completedDate DateTime?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Incident {
+  id String @id @default(cuid())
+  reference String @unique
+  title String
+  incidentType String?
+  detectedDate DateTime
+  severity RiskLevel @default(LOW)
+  description String?
+  personalDataInvolved Boolean @default(false)
+  owner String?
+  containment String?
+  rootCause String?
+  correctiveAction String?
+  notificationRequired Boolean @default(false)
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model InternalAudit {
+  id String @id @default(cuid())
+  reference String @unique
+  title String
+  scope String
+  criteria String?
+  auditor String?
+  auditee String?
+  auditDate DateTime
+  reportDate DateTime?
+  summary String?
+  findings String?
+  owner String?
+  status Status @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model ManagementReview {
+  id String @id @default(cuid())
+  reference String @unique
+  title String
+  meetingDate DateTime
+  chairperson String?
+  participants String?
+  inputs String?
+  decisions String?
+  actions String?
+  owner String?
+  nextReviewDate DateTime?
+  status Status @default(DRAFT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model CalendarEvent {
+  id String @id @default(cuid())
+  title String
+  eventType String
+  description String?
+  startDate DateTime
+  endDate DateTime?
+  owner String?
+  participants String?
+  location String?
+  meetingLink String?
+  relatedModule String?
+  relatedRecord String?
+  reminderDays Int?
+  recurrence String?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Training {
+  id String @id @default(cuid())
+  reference String @unique
+  title String
+  trainingType String?
+  audience String?
+  trainer String?
+  trainingDate DateTime
+  completionRate Int?
+  competencyResult String?
+  owner String?
+  notes String?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Vendor {
+  id String @id @default(cuid())
+  name String @unique
+  service String?
+  owner String?
+  criticality String?
+  securityAssessment String?
+  privacyAssessment String?
+  dueDiligence String?
+  agreement String?
+  lastReviewDate DateTime?
+  nextReviewDate DateTime?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model ComplianceObligation {
+  id String @id @default(cuid())
+  reference String @unique
+  requirement String
+  source String?
+  category String?
+  applicability String?
+  owner String?
+  evidence String?
+  reviewDate DateTime?
+  notes String?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Improvement {
+  id String @id @default(cuid())
+  reference String @unique
+  title String
+  source String?
+  description String?
+  benefit String?
+  owner String?
+  targetDate DateTime?
+  outcome String?
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
