@@ -140,6 +140,7 @@ model Evidence {
   id String @id @default(cuid())
   reference String @unique
   title String
+  evidenceType String?
   controlCode String?
   description String?
   owner String?
