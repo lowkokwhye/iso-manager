@@ -1,0 +1,2 @@
+import ModuleClient from "../[module]/ModuleClient";
+export default function Page(){return <><section className="scopePurpose"><strong>Purpose:</strong> To determine the risks and opportunities that need to be addressed in order to:<ol><li>Ensure ISMS can achieve the intended outcome.</li><li>Prevent or Reduce undesired effects; and</li><li>Achieve Continual Improvement.</li></ol></section><ModuleClient module="scopecontext"/></>}
