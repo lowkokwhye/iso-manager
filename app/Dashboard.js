@@ -1,14 +1,13 @@
 "use client";import{useEffect,useState}from"react";
 const modules=[
 ["Controls & SoA","ISO 27001:2022 + ISO 27701:2019","Maintain applicability, implementation status and justification for ISMS and PIMS controls.","/controls"],
-["Documents","Controlled information","Manage controlled policies, procedures and other documented information through their review lifecycle.","/documents"],
+["Scope & Context","ISO clauses 4.1–4.2","Determine external/internal context, interested parties, risks, opportunities and associated control measures.","/scope-context"],
 ["Risks","Risk management","Assess information-security risks, residual exposure and the highest-priority treatment actions.","/risks"],
 ["Findings & Actions","Corrective action","Track audit findings, root causes, corrections, corrective actions and effectiveness verification.","/findings"],
 ["Evidence","Audit evidence","Maintain objective evidence supporting control implementation, compliance and audit readiness.","/evidence"],
 ["Assets","Asset register","Maintain accountable records of information and technology assets throughout their lifecycle.","/assets"],
 ["Privacy / ROPA","ISO 27701","Document personal-data processing activities, purposes, lawful basis, retention, transfers and safeguards.","/privacy"],
 ["Applications","Privacy systems register","Record applications that process or store information and document their privacy due diligence.","/applications"],
-["Scope & Context","ISO clauses 4.1–4.2","Determine external/internal context, interested parties, risks, opportunities and associated control measures.","/scope-context"],
 ["Internal Audits","ISO assurance","Plan and document internal audits, scope, criteria, conclusions and findings.","/audits"],
 ["Management Review","Leadership oversight","Record formal ISMS/PIMS management reviews, decisions, actions and follow-up.","/management"],
 ["Calendar","ISO events & deadlines","Coordinate audits, reviews, exercises, training and other management-system events.","/calendar"],
