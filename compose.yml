@@ -29,6 +29,8 @@ services:
       DATABASE_URL: ${DATABASE_URL}
       APP_URL: ${APP_URL}
       AUTH_SECRET: ${AUTH_SECRET}
+      MICROSOFT_CLIENT_ID: ${MICROSOFT_CLIENT_ID}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET}
       EVIDENCE_DIR: /app/data/evidence
     volumes:
       - iso_manager_evidence:/app/data/evidence
