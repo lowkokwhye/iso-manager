@@ -1,0 +1,1 @@
+import ModuleClient from "../../[module]/ModuleClient";export default function Page(){return <ModuleClient module="calendar"/>}
