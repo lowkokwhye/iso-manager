@@ -8,6 +8,7 @@ const modules=[
 ["Assets","Asset register","Maintain accountable records of information and technology assets throughout their lifecycle.","/assets"],
 ["Privacy / ROPA","ISO 27701","Document personal-data processing activities, purposes, lawful basis, retention, transfers and safeguards.","/privacy"],
 ["Applications","Privacy systems register","Record applications that process or store information and document their privacy due diligence.","/applications"],
+["Scope & Context","ISO clauses 4.1–4.2","Determine external/internal context, interested parties, risks, opportunities and associated control measures.","/scope-context"],
 ["Internal Audits","ISO assurance","Plan and document internal audits, scope, criteria, conclusions and findings.","/audits"],
 ["Management Review","Leadership oversight","Record formal ISMS/PIMS management reviews, decisions, actions and follow-up.","/management"],
 ["Calendar","ISO events & deadlines","Coordinate audits, reviews, exercises, training and other management-system events.","/calendar"],
