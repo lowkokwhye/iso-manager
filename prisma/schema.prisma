@@ -350,6 +350,14 @@ model Vendor {
   id String @id @default(cuid())
   name String @unique
   service String?
+  delivery String?
+  price String?
+  quality String?
+  infoSecurity String?
+  evaluationResult String?
+  supplierRiskAssessmentRequired Boolean @default(false)
+  evaluatedBy String?
+  evaluationDate DateTime?
   owner String?
   criticality String?
   securityAssessment String?
