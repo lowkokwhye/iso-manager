@@ -24,6 +24,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 # Copy the already-built dependencies so startup never downloads packages from npm.
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
-USER nextjs
+RUN mkdir -p /app/data/evidence && chown -R nextjs:nodejs /app/data
+COPY --chown=nextjs:nodejs docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
+USER root
 EXPOSE 3000
-CMD ["sh","-c","./node_modules/.bin/prisma db push && node server.js"]
+CMD ["/app/docker-entrypoint.sh"]
