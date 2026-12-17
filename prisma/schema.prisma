@@ -421,3 +421,12 @@ model ScopeContext {
   updatedAt DateTime @updatedAt
   @@index([group, sequence])
 }
+
+model InformationClassification {
+  id String @id @default(cuid())
+  recordName String
+  level String
+  status Status @default(ACTIVE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
