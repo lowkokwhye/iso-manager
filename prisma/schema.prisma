@@ -33,6 +33,7 @@ enum UserRole {
 model User {
   id String @id @default(cuid())
   entraObjectId String? @unique
+  entraTenantId String?
   email String @unique
   name String
   role UserRole @default(EMPLOYEE)
