@@ -24,3 +24,6 @@ table td.actions{min-width:105px}
 
 /* Visually flag the three highest inherent risks for management attention */
 tr.topRiskRow>td{background:#fff7cc!important}tr.topRiskRow>td.actions{background:#fff7cc!important}
+
+/* Scope & Context group differentiation */
+tr.scopeGroupA>td{background:#eef6ff!important}tr.scopeGroupB>td{background:#f1f8ee!important}tr.scopeGroupC>td{background:#fff4e8!important}
