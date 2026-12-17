@@ -26,4 +26,4 @@ COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
 USER nextjs
 EXPOSE 3000
-CMD ["sh","-c","./node_modules/.bin/prisma db push && node server.js"]
+CMD ["sh","-c","./node_modules/.bin/prisma migrate deploy && node server.js"]
