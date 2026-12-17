@@ -143,12 +143,23 @@ model Evidence {
   controlCode String?
   description String?
   owner String?
-  location String?
   collectedAt DateTime @default(now())
   expiryDate DateTime?
   status Status @default(ACTIVE)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  attachments EvidenceAttachment[]
+}
+model EvidenceAttachment {
+  id String @id @default(cuid())
+  evidenceId String
+  evidence Evidence @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  originalName String
+  storedName String
+  mimeType String
+  size Int
+  createdAt DateTime @default(now())
+  @@index([evidenceId])
 }
 model Asset {
   id String @id @default(cuid())
