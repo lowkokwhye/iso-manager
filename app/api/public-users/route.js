@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{PrismaClient}from"@prisma/client";const prisma=global.__isoPrisma||(global.__isoPrisma=new PrismaClient());export async function GET(){const users=await prisma.user.findMany({where:{active:true},select:{id:true,name:true,role:true},orderBy:{name:"asc"}});return NextResponse.json(users)}
