@@ -8,6 +8,16 @@ const modules=[
 ["Assets","Asset register","Maintain accountable records of information and technology assets throughout their lifecycle.","/assets"],
 ["Privacy / ROPA","ISO 27701","Document personal-data processing activities, purposes, lawful basis, retention, transfers and safeguards.","/privacy"],
 ["Applications","Privacy systems register","Record applications that process or store information and document their privacy due diligence.","/applications"],
+["Internal Audits","ISO assurance","Plan and document internal audits, scope, criteria, conclusions and findings.","/audits"],
+["Management Review","Leadership oversight","Record formal ISMS/PIMS management reviews, decisions, actions and follow-up.","/management"],
+["Calendar","ISO events & deadlines","Coordinate audits, reviews, exercises, training and other management-system events.","/calendar"],
+["Training & Competency","Awareness & competence","Track awareness activities, training completion and competency assessment.","/training"],
+["Vendors & Third Parties","Supplier assurance","Manage supplier security/privacy due diligence, safeguards and periodic reviews.","/vendors"],
+["Compliance Obligations","Legal & contractual","Track applicable legal, regulatory, contractual and other compliance requirements.","/compliance"],
+["Data Subject Requests","Privacy rights","Track privacy rights requests, response deadlines, outcomes and completion.","/dsr"],
+["Incidents","Security & privacy","Manage security incidents and personal-data breaches through investigation and closure.","/incidents"],
+["Continual Improvement","ISMS/PIMS improvement","Track improvement opportunities, ownership, target dates and outcomes.","/improvements"],
+["Audit Mode","Auditor workspace","Open a read-only overview of key ISMS/PIMS registers and audit-readiness information.","/audit-mode"],
 ["Users & RBAC","Microsoft Entra ID","Manage portal users, access roles and identity information for controlled system access.","/users"]
 ];
 export default function Dashboard(){const[m,setM]=useState({}),[open,setOpen]=useState(false),[msg,setMsg]=useState("");useEffect(()=>{fetch("/api/dashboard").then(r=>r.json()).then(setM)},[]);
